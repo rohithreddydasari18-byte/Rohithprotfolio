@@ -1,0 +1,105 @@
+{
+  "project_name": "Dasari Rohith Reddy - Professional Portfolio",
+  "theme": {
+    "mode": "Dark default with light-mode toggle",
+    "base_colors": {
+      "dark": {
+        "background": "#020617",
+        "surface": "#0f172a",
+        "primary": "#0ea5e9",
+        "text_main": "#f8fafc",
+        "text_muted": "#94a3b8",
+        "border": "#1e293b"
+      },
+      "light": {
+        "background": "#f8fafc",
+        "surface": "#ffffff",
+        "primary": "#0284c7",
+        "text_main": "#0f172a",
+        "text_muted": "#475569",
+        "border": "#e2e8f0"
+      }
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "IBM Plex Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl tracking-tighter font-light",
+      "h2": "text-3xl md:text-4xl tracking-tight font-medium",
+      "h3": "text-xl md:text-2xl font-medium",
+      "body": "text-base md:text-lg leading-relaxed",
+      "chapter_markers": "text-xs md:text-sm font-mono tracking-[0.2em] uppercase"
+    }
+  },
+  "layouts": {
+    "global": "Grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 with generous py-24 or py-32 padding per section. Mobile-first approach.",
+    "hero": "Asymmetrical 12-col grid. Col 1-7: Kinetic text reveal and CTAs. Col 8-12: Headshot in a precise clipped frame (4:5 ratio) with a subtle spotlight backdrop.",
+    "experience_timeline": "Reverse chronological. Left column (col 1-3) for chapter marker & sticky title. Right column (col 4-12) for vertical timeline.",
+    "skills_bento": "Categories (AI & ML, Operations, Analytics, Tools, Soft Skills) displayed as grouped pill-tags inside glassmorphic bento cards.",
+    "navigation": "Sticky top nav. Backdrop-blur-xl with semi-transparent background (bg-slate-950/70 dark, bg-white/70 light). NOT purely transparent. Includes Logo, Links, Theme Toggle."
+  },
+  "visual_enhancers": {
+    "marquee": "One slow editorial marquee placed strategically. Use react-fast-marquee. Font: mono, uppercase, large tracking, subtle opacity (e.g., text-slate-500/20).",
+    "glassmorphism": "Use sparingly on Skills cards and Nav. Example: bg-slate-900/40 backdrop-blur-xl border border-slate-800.",
+    "parallax": "Subtle parallax on the Hero headshot image using Framer Motion (useScroll + useTransform) to give a premium feel."
+  },
+  "motion": {
+    "scrolling": "Implement lenis (or @studio-freight/lenis) for smooth momentum scrolling. This is critical for the premium feel.",
+    "hero_reveal": "Framer Motion: Masked line-by-line text reveal for H1. Set wrapper to overflow-hidden, animate inner text Y-axis from 100% to 0%.",
+    "scroll_reveals": "Fade up with slight y-translate (y: 20 -> 0) on section entry."
+  },
+  "components": {
+    "buttons": "Primary: Solid primary color (Teal/Blue), pill-shaped or subtle rounded-md. Secondary (View LinkedIn): Outline variant with hover state. NO resume download button.",
+    "contact_form": "Use Formspree. Minimalist inputs (border-b-2 or 1px full border) with focus:border-primary. Provide inline success/error states."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "Hero Headshot",
+        "url": "https://images.pexels.com/photos/28446956/pexels-photo-28446956.jpeg",
+        "description": "Professional male portrait for the hero section, to be placed in a clipped frame."
+      },
+      {
+        "category": "About/Transition Background",
+        "url": "https://images.pexels.com/photos/36662554/pexels-photo-36662554.jpeg",
+        "description": "London skyline at night, use with low opacity/overlay to represent UK Operations location."
+      },
+      {
+        "category": "Abstract Texture",
+        "url": "https://images.unsplash.com/photo-1758073519996-6d3c63b4922c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGRhdGElMjB2aXN1YWxpemF0aW9uJTIwdGVjaG5vbG9neSUyMGRhcmt8ZW58MHx8fHwxNzg3NDk3MjQ3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract data dots, use as subtle background texture in projects or skills section."
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 ratio for text. Overlays on images must be dark enough (e.g., bg-black/60).",
+    "testing": "All interactive elements (buttons, inputs, toggles) MUST have data-testid attributes."
+  },
+  "instructions_to_main_agent": [
+    "Create a single-page React app using Tailwind CSS and Framer Motion.",
+    "Install and setup lenis for smooth scrolling.",
+    "Sections must be numbered 01 to 07 (01: Hero, 02: About, 03: Experience, 04: Skills, 05: Education, 06: Projects, 07: Contact). Display these markers prominently (e.g. '01 // HERO').",
+    "Hero Headline MUST exactly be: 'AI & Data Analytics Professional | UK Operations Leader | ML & Model Evaluation'.",
+    "Implement the 'View LinkedIn' and 'Contact Me' buttons in Hero. Do NOT include a Resume Download.",
+    "Use Formspree for the Contact form logic.",
+    "Avoid generic centered layouts. Use grid-cols-12 and align content optically for an Awwwards-level feel.",
+    "Adhere strictly to the Dark/Light mode color palette using Tailwind's dark mode strategies.",
+    "Install and use lucide-react for iconography.",
+    "Ensure to include custom scrolling behavior and micro-interactions for links/buttons.",
+    "Include a dark/light mode toggle in the sticky navigation."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Do not use generic simplistic gradients.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "You MUST NOT center align the app container in App.css.",
+    "You MUST NOT apply universal transition (`transition: all`). Use specific transitions.",
+    "Every interaction needs micro-animations (hover states, focus).",
+    "Missing categories of images should NEVER be replaced by placeholder text. Use provided URLs.",
+    "Use 2-3x more spacing than feels comfortable."
+  ]
+}
